@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: cinemahub-galaxy
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: TZ
+        value: Asia/Almaty
+      - key: CINEMA_ADMIN_PASSWORD
+        generateValue: true
